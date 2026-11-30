@@ -1,6 +1,6 @@
 # espresso
 
-gtk 2/3/4 theme and symbolic icon set built from the frappe espresso design tokens.
+gtk 2/3/4 theme and icon set built from the frappe espresso design tokens.
 made for [obwl-de](https://github.com/primalkz/obwl-de) but works on any desktop.
 
 ```sh

@@ -67,19 +67,30 @@ PLAIN = {
     'drive-optical': 'disc', 'network-workgroup': 'network', 'network-server': 'server',
     'document-open-recent': 'clock', }
 
-# thunar asks for these plain and adwaitas dark glyphs vanish on a dark sidebar. mid gray holds 3:1 in both modes
-SIDEBAR = {
-    'computer': 'laptop', 'user-home': 'house', 'document-open-recent': 'clock',
-    'drive-harddisk': 'hard-drive', 'drive-harddisk-usb': 'hard-drive', 'drive-harddisk-system': 'hard-drive',
-    'drive-removable-media': 'usb', 'drive-removable-media-usb': 'usb', 'media-removable': 'usb',
-    'drive-optical': 'disc', 'media-optical': 'disc', 'network-workgroup': 'network', 'network-server': 'server',
-}
-GRAY = '#8a8a8a'
+# first match wins so the narrow prefixes sit above the wide ones
+CONTEXTS = [
+    ('actions', ('folder-new',)),
+    ('status', ('audio-volume', 'battery', 'bluetooth-active', 'bluetooth-disabled', 'changes-', 'dialog-',
+                'display-brightness', 'mail-unread', 'microphone-sensitivity', 'network-offline', 'network-wireless-',
+                'night-light', 'non-starred', 'starred', 'notifications-disabled', 'power-profile', 'system-lock-screen',
+                'user-trash-full', 'weather-', 'dark-mode', 'obwl-dark-style')),
+    ('devices', ('audio-input', 'bluetooth', 'camera', 'computer', 'drive-', 'input-', 'media-optical',
+                 'media-removable', 'network-wired', 'network-wireless', 'video-display')),
+    ('places', ('folder-', 'network-server', 'network-workgroup', 'user-')),
+    ('apps', ('help-browser', 'system-file-manager', 'utilities-')),
+    ('categories', ('applications-', 'preferences-')),
+    ('emblems', ('emblem-',)),
+    ('mimetypes', ('font-x-',)),
+]
+
+
+def context(name):
+    return next((ctx for ctx, prefixes in CONTEXTS if name.startswith(prefixes)), 'actions')
+
 
 src = pathlib.Path(sys.argv[1])
-out = pathlib.Path(__file__).resolve().parent / 'scalable' / 'symbolic'
-out.mkdir(parents=True, exist_ok=True)
-missing = sorted({lu for lu in [*MAP.values(), *PLAIN.values(), *SIDEBAR.values()] if not (src / f'{lu}.svg').exists()})
+out = pathlib.Path(__file__).resolve().parent / 'symbolic'
+missing = sorted({lu for lu in [*MAP.values(), *PLAIN.values()] if not (src / f'{lu}.svg').exists()})
 assert not missing, f'not in lucide: {missing}'
 
 cache = {}
@@ -95,10 +106,8 @@ def flat(lu, color, width):
     return cache[key]
 
 
-for name, lu in MAP.items():
-    (out / f'{name}-symbolic.svg').write_text(flat(lu, '#000', 2))
-for name, lu in PLAIN.items():
-    (out / f'{name}-symbolic.svg').write_text(flat(lu, '#000', 2))
-for name, lu in SIDEBAR.items():
-    (out / f'{name}.svg').write_text(flat(lu, GRAY, 2))
-print(f'{len(MAP) + len(PLAIN) + len(SIDEBAR)} icons from {len(cache)} renders')
+for name, lu in {**MAP, **PLAIN}.items():
+    d = out / context(name)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f'{name}-symbolic.svg').write_text(flat(lu, '#000', 2))
+print(f'{len(MAP) + len(PLAIN)} icons from {len(cache)} renders')
