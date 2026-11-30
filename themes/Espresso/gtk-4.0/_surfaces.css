@@ -133,7 +133,7 @@ popover.background > arrow {
 }
 
 popover > contents > list,
-popover > contents > .view,
+popover > contents .view,
 popover > contents listview,
 popover > contents scrolledwindow,
 popover > contents viewport {
@@ -238,6 +238,10 @@ dropdown > popover > contents listview > row > box > image,
 dropdown popover listview > row image {
     -gtk-icon-size: 16px;
     color: @es_ink_gray_8;
+}
+
+dropdown popover listview > row > box {
+    border-spacing: 12px;
 }
 
 dropdown popover .dropdown-searchbar {
@@ -368,7 +372,7 @@ notebook > header {
     background-image: none;
     border: none;
     border-bottom: 1px solid @es_outline_gray_1;
-    padding: 4px;
+    padding: 4px 4px 0;
     box-shadow: none;
 }
 
@@ -386,22 +390,30 @@ notebook > header > tabs > tab {
     transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
 }
 
-notebook > header > tabs > tab:hover {
-    background-color: @es_surface_gray_2;
+notebook > header.top > tabs > tab:hover,
+notebook > header.bottom > tabs > tab:hover,
+notebook > header.left > tabs > tab:hover,
+notebook > header.right > tabs > tab:hover {
+    background-color: transparent;
     color: @es_ink_gray_8;
-    box-shadow: inset 0 -2px 0 transparent;
+    box-shadow: none;
 }
 
 notebook > header > tabs > tab:checked {
     background-color: transparent;
     color: @es_ink_gray_8;
-    box-shadow: inset 0 -2px 0 @es_accent;
 }
 
-notebook > header > tabs > tab:checked:hover {
-    background-color: @es_surface_gray_2;
-    box-shadow: inset 0 -2px 0 @es_accent;
+/* the base theme sinks tabs 2px under the rail */
+notebook > header.top > tabs, notebook > header.bottom > tabs,
+notebook > header.left > tabs, notebook > header.right > tabs {
+    margin: 0;
 }
+
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -1px @es_outline_gray_8; }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 1px @es_outline_gray_8; }
+notebook > header.left > tabs > tab:checked { box-shadow: inset -1px 0 @es_outline_gray_8; }
+notebook > header.right > tabs > tab:checked { box-shadow: inset 1px 0 @es_outline_gray_8; }
 
 notebook > header > tabs > tab:disabled {
     background-color: transparent;

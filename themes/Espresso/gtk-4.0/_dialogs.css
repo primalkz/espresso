@@ -5,9 +5,9 @@ dialog, window.dialog {
 }
 
 window.dialog.message, messagedialog {
-    background-color: @es_surface_base;
+    background-color: @es_surface_elevation_1;
     border: 1px solid @es_outline_gray_1;
-    border-radius: 10px;
+    border-radius: 16px;
     box-shadow: inset 0px 0.25px 1.5px 0px #ffffff29, 0px 0px 1px 0px #00000033, 0px 0px 10px 2px #0000000a, 0px 24px 30px -8px #0000001a;  /* elevation xl */
 }
 
@@ -70,9 +70,8 @@ calendar {
 }
 
 calendar > header {
-    border-bottom: 1px solid @es_outline_gray_1;
-    padding-bottom: 6px;
-    margin-bottom: 6px;
+    border: none;
+    margin-bottom: 4px;
 }
 
 calendar > header > button {
@@ -80,20 +79,30 @@ calendar > header > button {
     padding: 4px 8px;
 }
 
+calendar > header > label {
+    font-weight: 500;
+    color: @es_ink_gray_7;
+}
+
+calendar > grid > label.day-name {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: @es_ink_gray_4;
+}
+
 calendar > grid > label.day-number {
-    padding: 4px;
-    border-radius: 100px;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+    margin: 1px;
+    border-radius: 8px;
+    color: @es_ink_gray_8;
+    transition: background-color 100ms ease;
 }
 
 calendar > grid > label.day-number:hover {
-    background-color: @es_surface_gray_3;
-}
-
-calendar > grid > label.day-number:selected {
-    background-color: transparent;
-    background-image: radial-gradient(circle closest-side, @es_accent 94%, transparent 100%);
-    border-radius: 100px;
-    color: @es_accent_fg;
+    background-color: @es_surface_gray_2;
 }
 
 calendar > grid > label.day-number.other-month {
@@ -102,8 +111,13 @@ calendar > grid > label.day-number.other-month {
 
 calendar > grid > label.day-number.today {
     box-shadow: none;
-    color: @es_accent;
+    color: @es_ink_gray_9;
     font-weight: 600;
+}
+
+calendar > grid > label.day-number:selected {
+    background-color: @es_surface_gray_9;
+    color: @es_ink_base;
 }
 
 /* views */

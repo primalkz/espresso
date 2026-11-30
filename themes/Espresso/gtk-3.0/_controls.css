@@ -356,16 +356,28 @@ radio:indeterminate:backdrop {
     color: @es_ink_base;
 }
 
+check:checked:hover,
+radio:checked:hover {
+    border-color: @es_surface_gray_9;
+    background-color: @es_surface_gray_9;
+}
+
+check:checked:active,
+radio:checked:active {
+    border-color: @es_surface_gray_8;
+    background-color: @es_surface_gray_8;
+}
+
 check:disabled,
 radio:disabled {
-    border-color: @es_outline_gray_2;
-    background-color: @es_surface_gray_1;
+    border-color: @es_outline_gray_3;
+    background-color: @es_surface_base;
 }
 
 check:checked:disabled,
 radio:checked:disabled {
-    border-color: @es_surface_gray_4;
-    background-color: @es_surface_gray_4;
+    border-color: @es_surface_gray_5;
+    background-color: @es_surface_gray_5;
 }
 
 /* menu checks have no box just the mark */
@@ -408,12 +420,20 @@ switch:checked:hover {
     background-color: @es_surface_gray_9;
 }
 
+switch:active {
+    background-color: @es_surface_gray_6;
+}
+
+switch:checked:active {
+    background-color: @es_surface_gray_8;
+}
+
 switch:disabled {
-    background-color: @es_surface_gray_2;
+    background-color: @es_surface_gray_3;
 }
 
 switch:checked:disabled {
-    background-color: @es_surface_gray_5;
+    background-color: @es_surface_gray_7;
 }
 
 switch:focus {
@@ -430,15 +450,9 @@ switch:disabled slider {
     margin: 2px;
     border: none;
     border-radius: 100px;
-    background-color: @es_light_gray_50;
+    background-color: @es_surface_base;
     background-image: none;
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.20);
-}
-
-/* on track is gray-10 which is near white in dark so the knob inverts with it */
-switch:checked slider,
-switch:checked:backdrop slider {
-    background-color: @es_ink_base;
 }
 
 /* scale */

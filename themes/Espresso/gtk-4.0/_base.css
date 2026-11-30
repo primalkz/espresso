@@ -37,8 +37,27 @@ tooltip {
     box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.14);
 }
 
-/* the base theme paints gradients on controls but espresso is flat */
+/* the base theme paints a gradient per state so each one is reset */
 headerbar, .titlebar,
-button, entry, spinbutton, dropdown, menubutton {
+button, entry, spinbutton, dropdown, menubutton,
+button:active, button:backdrop, button:backdrop:active, button:backdrop:checked,
+button:backdrop:disabled, button:backdrop:disabled:active, button:backdrop:disabled:checked,
+button:backdrop.flat, button:backdrop.flat:active, button:backdrop.flat:checked,
+button:backdrop.flat:disabled, button:backdrop.flat:disabled:active,
+button:backdrop.flat:disabled:checked, button:checked, button:checked:active,
+button:checked:hover, button.destructive-action, button.destructive-action:active,
+button.destructive-action:checked, button.destructive-action:disabled,
+button.destructive-action:disabled:active, button.destructive-action:disabled:checked,
+button.destructive-action:hover, button:disabled, button:disabled:active,
+button:disabled:checked, button:hover, button.keyboard-activating, button.suggested-action,
+button.suggested-action:active, button.suggested-action:checked,
+button.suggested-action:disabled, button.suggested-action:disabled:active,
+button.suggested-action:disabled:checked, button.suggested-action:hover,
+check, check:active, check:checked, check:checked:active, check:checked:hover, check:hover,
+check:indeterminate, check:indeterminate:active, check:indeterminate:hover,
+radio, radio:active, radio:checked, radio:checked:active, radio:checked:hover, radio:hover,
+radio:indeterminate, radio:indeterminate:active, radio:indeterminate:hover,
+scale > trough > slider, scale > trough > slider:disabled, scale > trough > slider:hover,
+switch:disabled > slider, switch:hover > slider, switch > slider {
     background-image: none;
 }
