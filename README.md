@@ -4,9 +4,10 @@ gtk 2/3/4 theme and icon set built from the frappe espresso design tokens.
 made for [obwl-de](https://github.com/primalkz/obwl-de) but works on any desktop.
 
 ```sh
-cp -r themes/* ~/.local/share/themes/
-cp -r icons/* ~/.local/share/icons/
+./install.sh
 ```
+
+or `sudo ./install.sh` for every user.
 
 then pick Espresso as the gtk and icon theme. theme docs are in themes/Espresso/README.md.
 

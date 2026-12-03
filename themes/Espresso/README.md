@@ -7,14 +7,14 @@ palette only. The full rules are in `PLAN.md`.
 
 ## install
 
-For development, link it:
+From the repo root:
 
 ```sh
 ./install.sh
 ```
 
-That puts a symlink at `~/.local/share/themes/espresso`. For a real install,
-`meson install` copies `data/themes` into the data dir.
+It copies both themes and the icons into `~/.local/share`, or into `/usr/share`
+when run with sudo. Run it again after pulling to update.
 
 ## fonts
 
@@ -42,9 +42,15 @@ GTK_THEME=Espresso:dark app
 ## libadwaita
 
 libadwaita apps ignore GTK themes. They only read the system accent and the
-user CSS file. `install.sh --user-css` writes an optional
-`~/.config/gtk-4.0/gtk.css` that maps the Espresso colors for those apps. It is
-off by default because it overrides every GTK4 app the user runs.
+user CSS file. To give those apps the Espresso colors, put this in
+`~/.config/gtk-4.0/gtk.css`. It applies to every GTK4 app you run.
+
+```css
+@import url("../../.local/share/themes/Espresso/gtk-4.0/_tokens-light.css");
+@define-color accent_bg_color @es_accent;
+@define-color accent_fg_color @es_accent_fg;
+@define-color accent_color @es_accent;
+```
 
 ## tokens
 
