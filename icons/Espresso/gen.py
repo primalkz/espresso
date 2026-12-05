@@ -40,7 +40,7 @@ MAP = {
     'power-profile-power-saver': 'leaf', 'power-profile-performance': 'zap',
     'media-playback-start': 'play', 'media-playback-pause': 'pause', 'media-playback-stop': 'square',
     'media-skip-backward': 'skip-back', 'media-skip-forward': 'skip-forward',
-    'audio-volume-high': 'volume-2', 'audio-volume-medium': 'volume-1', 'audio-volume-low': 'volume',
+    'audio-volume-high': 'volume-2', 'audio-volume-medium': 'volume-2', 'audio-volume-low': 'volume-1',
     'audio-volume-muted': 'volume-x', 'audio-input-microphone': 'mic',
     'microphone-sensitivity-high': 'mic', 'microphone-sensitivity-muted': 'mic-off',
     'bluetooth': 'bluetooth', 'bluetooth-active': 'bluetooth', 'bluetooth-disabled': 'bluetooth-off',
