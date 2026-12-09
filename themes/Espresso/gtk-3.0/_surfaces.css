@@ -101,7 +101,7 @@ popover.background:backdrop {
     border-radius: 12px;
     background-color: @es_surface_elevation_2;
     background-image: none;
-    box-shadow: 0 0 0 1px @es_outline_elevation_2, 0 4px 12px -2px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 0 0 1px @es_popover_ring, 0 4px 12px -2px rgba(0, 0, 0, 0.14);
     color: @es_ink_gray_8;
 }
 
@@ -129,7 +129,7 @@ modelbutton.flat,
 
 modelbutton.flat:hover,
 .menuitem.button.flat:hover {
-    background-color: @es_surface_gray_3;
+    background-color: @es_menu_hover;
 }
 
 modelbutton.flat:active {
@@ -148,7 +148,7 @@ modelbutton.flat image {
 /* real gtkmenu: context menus combobox lists and menubar drops */
 .csd.popup decoration {
     border-radius: 12px;
-    box-shadow: 0 0 0 1px @es_outline_elevation_2, 0 4px 12px -2px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 0 0 1px @es_popover_ring, 0 4px 12px -2px rgba(0, 0, 0, 0.14);
 }
 
 menu,
@@ -183,7 +183,7 @@ menu menuitem:hover,
 .menu menuitem:hover,
 .context-menu menuitem:hover,
 menu menuitem:backdrop:hover {
-    background-color: @es_surface_gray_3;
+    background-color: @es_menu_hover;
     color: @es_ink_gray_8;
 }
 

@@ -178,6 +178,8 @@ function extra(mode) {
     `@define-color es_warning @es_surface_amber_6;`,
     `@define-color es_error @es_surface_red_7;`,
     `@define-color es_focus_ring ${color};`,
+    `@define-color es_menu_hover ${dark ? '@es_surface_gray_3' : '@es_surface_gray_4'};`,
+    `@define-color es_popover_ring ${dark ? '@es_outline_elevation_2' : '@es_outline_gray_3'};`,
     `/* focus width ${width}; dark ${dark} */`,
   ]
 }

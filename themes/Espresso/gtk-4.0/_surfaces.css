@@ -122,7 +122,7 @@ dropdown > popover.menu.background > contents {
     background-color: @es_surface_elevation_2;
     background-image: none;
     color: @es_ink_gray_8;
-    box-shadow: 0 0 0 1px @es_outline_elevation_2, 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 12px 24px -4px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 0 0 1px @es_popover_ring, 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 12px 24px -4px rgba(0, 0, 0, 0.12);
 }
 
 popover > arrow,
@@ -168,6 +168,8 @@ combobox popover listview > row.activatable {
 
 modelbutton:hover,
 modelbutton:selected,
+modelbutton.flat:hover,
+modelbutton.flat:selected,
 popover > contents listview > row:hover,
 popover > contents listview > row:selected,
 popover > contents list > row:hover,
@@ -175,7 +177,7 @@ dropdown popover listview > row.activatable:hover,
 dropdown popover listview > row.activatable:selected,
 dropdown popover listview > row.activatable:selected:hover,
 combobox popover listview > row.activatable:selected {
-    background-color: @es_surface_gray_3;
+    background-color: @es_menu_hover;
     color: @es_ink_gray_8;
 }
 
@@ -201,9 +203,19 @@ modelbutton image {
 }
 
 modelbutton > arrow,
+modelbutton.flat > arrow,
 modelbutton > check,
 modelbutton > radio {
     -gtk-icon-size: 16px;
+    opacity: 1;
+    color: @es_ink_gray_6;
+}
+
+modelbutton:hover > arrow,
+modelbutton:selected > arrow,
+modelbutton.flat:hover > arrow,
+modelbutton.flat:selected > arrow {
+    color: @es_ink_gray_8;
 }
 
 modelbutton accelerator,
