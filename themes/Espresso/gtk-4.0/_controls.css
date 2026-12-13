@@ -88,8 +88,10 @@ menubutton > button.image-button {
     padding: 0;
 }
 
-button.circular {
+button.circular,
+menubutton.circular button {
     min-width: 28px;
+    min-height: 28px;
     padding: 0;
     border-radius: 100px;
 }

@@ -202,8 +202,8 @@ modelbutton image {
     color: @es_ink_gray_6;
 }
 
-modelbutton > arrow,
-modelbutton.flat > arrow,
+modelbutton arrow,
+modelbutton.flat arrow,
 modelbutton > check,
 modelbutton > radio {
     -gtk-icon-size: 16px;
@@ -211,10 +211,10 @@ modelbutton > radio {
     color: @es_ink_gray_6;
 }
 
-modelbutton:hover > arrow,
-modelbutton:selected > arrow,
-modelbutton.flat:hover > arrow,
-modelbutton.flat:selected > arrow {
+modelbutton:hover arrow,
+modelbutton:selected arrow,
+modelbutton.flat:hover arrow,
+modelbutton.flat:selected arrow {
     color: @es_ink_gray_8;
 }
 
