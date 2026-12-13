@@ -55,26 +55,23 @@ windowcontrols {
 }
 
 windowcontrols > button,
+windowcontrols > button.image-button,
 windowcontrols > button:hover,
-windowcontrols > button:active {
-    min-width: 24px;
-    min-height: 24px;
-    padding: 0;
-    margin: 0;
-    background: none;
-    box-shadow: none;
-}
-
-/* the base theme pads the last button and transitions borders only in some states so the close icon slid on hover */
+windowcontrols > button:active,
+windowcontrols > button:backdrop,
 headerbar windowcontrols > button,
+headerbar windowcontrols > button.image-button,
 headerbar windowcontrols > button:hover,
 headerbar windowcontrols > button:active,
+headerbar windowcontrols > button:backdrop,
 headerbar windowcontrols.end > button:last-child,
 headerbar windowcontrols.end > button:last-child:hover {
     min-width: 24px;
+    min-height: 24px;
     margin: 0;
     padding: 0;
     border: none;
+    background: none;
     box-shadow: none;
     transition: none;
 }
